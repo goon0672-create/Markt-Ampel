@@ -102,6 +102,14 @@
   .pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
   .ex-info{color:var(--muted);font-size:12px;margin-top:6px;line-height:1.45}
   .ex-schalter-zeile{margin-top:10px}
+  .cmc-key{margin-top:8px;font-size:12.5px;color:var(--muted)}
+  .cmc-key summary{cursor:pointer}
+  .cmc-key-inhalt{margin-top:6px;line-height:1.45}
+  .cmc-key-inhalt ol{margin:6px 0;padding-left:20px}
+  .cmc-key-inhalt a{color:var(--blue)}
+  .cmc-key-zeile{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  .cmc-key-zeile input{flex:1;min-width:200px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-family:ui-monospace,monospace;font-size:12px}
+  .cmc-key-hinweis{margin-top:6px;font-size:11.5px}
   .bar.gespiegelt{background:linear-gradient(90deg,var(--red),var(--yellow),var(--green))}
 </style>
 </head>
@@ -155,6 +163,24 @@
       <div class="reiskorn" id="reiskorn"></div>
       <div class="chartbox"><canvas id="fngChart"></canvas></div>
       <div class="err" id="fngErr"></div>
+      <details class="cmc-key" id="cmcKeyBox">
+        <summary>CoinMarketCap-API-Schlüssel <span id="cmcKeyStatus"></span></summary>
+        <div class="cmc-key-inhalt">
+          Mit einem eigenen, kostenlosen Schlüssel wird Angst &amp; Gier zuverlässiger geladen. Ohne Schlüssel versucht das Tool die freien CoinMarketCap-Schnittstellen.
+          <ol>
+            <li>Auf <a href="https://pro.coinmarketcap.com/signup" target="_blank" rel="noopener">pro.coinmarketcap.com/signup</a> kostenlos registrieren (Plan „Basic“, keine Kreditkarte nötig).</li>
+            <li>Nach dem Login im Dashboard den „API Key“ kopieren.</li>
+            <li>Hier einfügen und speichern.</li>
+          </ol>
+          <div class="cmc-key-zeile">
+            <input id="cmcKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="API-Schlüssel einfügen">
+            <button id="cmcKeyZeigen" type="button" title="Schlüssel anzeigen/verbergen">👁</button>
+            <button id="cmcKeySpeichern" type="button">Speichern &amp; laden</button>
+            <button id="cmcKeyLoeschen" type="button">Löschen</button>
+          </div>
+          <div class="cmc-key-hinweis">Der Schlüssel wird nur in diesem Browser gespeichert und geht nur an CoinMarketCap – lässt CoinMarketCap die direkte Abfrage nicht zu, auch über einen der Umweg-Server. Jeder, der die Ampel nutzt, trägt seinen eigenen Schlüssel ein. Der Schlüssel ist kostenlos und gibt nur Lesezugriff auf Marktdaten.</div>
+        </div>
+      </details>
     </div>
 
     <div class="panel">
@@ -221,7 +247,7 @@
   </section>
 
   <footer>
-    Datenquellen: CoinMarketCap (Angst &amp; Gier, Ersatz alternative.me) · Coin Metrics Community API (BTC-Preis, MVRV; Ersatz: bitcoin-data.com) · VIX: CBOE, Ersatz Yahoo Finance, FRED und CNBC (Verlauf bzw. aktueller Wert) · Kraken, Bitvavo, OKX (Coin-Kurse; Monats-RSI-Ersatz: Binance / OKX) · Dollar/Euro: EZB-Tageskurs über frankfurter.app. Lässt eine Seite die direkte Abfrage aus dem Browser nicht zu, holt das Tool die Daten über öffentliche Umweg-Server (allorigins, codetabs, whateverorigin, corsproxy.io).<br>
+    Datenquellen: CoinMarketCap (Angst &amp; Gier – offizielle API mit eigenem kostenlosen Schlüssel, falls eingetragen; sonst ohne Schlüssel bzw. Schnittstelle der CMC-Webseite) · Coin Metrics Community API (BTC-Preis, MVRV; Ersatz: bitcoin-data.com) · VIX: CBOE, Ersatz Yahoo Finance, FRED und CNBC (Verlauf bzw. aktueller Wert) · Kraken, Bitvavo, OKX (Coin-Kurse; Monats-RSI-Ersatz: Binance / OKX) · Dollar/Euro: EZB-Tageskurs über frankfurter.app. Lässt eine Seite die direkte Abfrage aus dem Browser nicht zu, holt das Tool die Daten über öffentliche Umweg-Server (allorigins, codetabs, whateverorigin, corsproxy.io).<br>
     Score-Logik: Jeder Indikator wird auf 0–100 umgerechnet (0 = extreme Kaufzone, 100 = extreme Überhitzung). Unter 35 grün, 35–65 gelb, über 65 rot. Gesamt-Score = Durchschnitt; der VIX zählt nur halb.<br>
     Reine Information, keine Anlageberatung. Indikatoren zeigen Zonen, keine exakten Hoch- oder Tiefpunkte.
   </footer>
@@ -299,7 +325,7 @@
   </section>
 
   <footer>
-    Datenquellen: wie in der Entry-Ampel – CoinMarketCap (Angst &amp; Gier, Ersatz alternative.me) · Coin Metrics Community API (BTC-Tageskurs für Pi-Cycle und Wochen-RSI, MVRV; Ersatz: Binance bzw. bitcoin-data.com). Die Daten werden nur einmal geladen und von beiden Seiten genutzt.<br>
+    Datenquellen: wie in der Entry-Ampel – CoinMarketCap (Angst &amp; Gier – offizielle API mit eigenem kostenlosen Schlüssel, falls eingetragen; sonst ohne Schlüssel bzw. Schnittstelle der CMC-Webseite) · Coin Metrics Community API (BTC-Tageskurs für Pi-Cycle und Wochen-RSI, MVRV; Ersatz: Binance bzw. bitcoin-data.com). Die Daten werden nur einmal geladen und von beiden Seiten genutzt.<br>
     Ampel-Logik (gespiegelt zur Entry-Ampel – grün heißt bei beiden „jetzt handeln“): Jeder Indikator ist grün (Exit-Signal), gelb (aufpassen) oder rot (kein Exit). Gezählt werden die Exit-Signale: keins = rot; mit Pi-Cycle (4 Indikatoren) 1–2 = gelb, 3–4 = grün; ohne Pi-Cycle (3 Indikatoren) 1 = gelb, 2–3 = grün.<br>
     Reine Information, keine Anlageberatung oder Verkaufsempfehlung. Indikatoren zeigen Zonen, keine exakten Hochpunkte.
   </footer>
@@ -472,26 +498,74 @@ async function tickers(){
 }
 
 /* ---------- 1) Angst & Gier ---------- */
-/* Angst & Gier: zuerst CoinMarketCap (den nutzt die Reiskorn-Strategie), sonst alternative.me */
-async function fngVonCmc(){
-  const ende=Math.floor(Date.now()/1000), start=ende-370*86400;
-  const j=(await holeMitUmweg(`https://api.coinmarketcap.com/data-api/v3/fear-greed/chart?start=${start}&end=${ende}`,false)).daten;
-  const liste=(j && j.data && (j.data.dataList || j.data.historicalValues)) || [];
-  const rows=liste.map(x=>({t:(+x.timestamp<1e12 ? +x.timestamp*1000 : +x.timestamp), v:+(x.score ?? x.value)}))
+/* Angst & Gier: nur CoinMarketCap (den nutzt die Reiskorn-Strategie).
+   1. Offizielle CMC-API ohne Schlüssel (pro-api.coinmarketcap.com/public-api)
+   2. Ersatz: die Schnittstelle der CMC-Webseite (api.coinmarketcap.com/data-api) */
+function cmcZeilen(liste){
+  if(!Array.isArray(liste)) return [];
+  return liste.map(x=>({t:(+x.timestamp<1e12 ? +x.timestamp*1000 : +x.timestamp), v:+(x.value ?? x.score)}))
     .filter(x=>isFinite(x.t) && isFinite(x.v)).sort((a,b)=>a.t-b.t);
-  if(rows.length<10) throw new Error('keine CMC-Daten');
-  return rows;
 }
-async function fngVonAlternative(){
-  const j=await getJSON('https://api.alternative.me/fng/?limit=365');
-  return j.data.map(r=>({t:+r.timestamp*1000, v:+r.value})).sort((a,b)=>a.t-b.t);
+function cmcStatusPruefen(j){
+  const s=j && j.status;
+  if(s && +s.error_code) throw new Error('CMC-Fehler '+s.error_code+(s.error_message?' – '+s.error_message:''));
+}
+/* Eigener CoinMarketCap-API-Schlüssel (kostenlos), nur in diesem Browser gespeichert */
+const cmcKey = () => { const k=load('cmc_key'); return typeof k==='string' && k.trim() ? k.trim() : null; };
+async function fngVonCmcMitSchluessel(p){
+  const k=cmcKey(); if(!k) throw new Error('kein Schlüssel eingetragen');
+  return fngVonCmcApi('https://pro-api.coinmarketcap.com/v3/fear-and-greed/', 'CMC_PRO_API_KEY='+encodeURIComponent(k), p);
+}
+async function fngVonCmcOffiziell(p){
+  return fngVonCmcApi('https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/', '', p);
+}
+async function fngVonCmcApi(basis, zusatz, p){
+  const mit = q => zusatz ? q+(q.includes('?')?'&':'?')+zusatz : q;
+  const {daten:j, weg}=await holeMitUmweg(mit(basis+'historical?start=1&limit=400'), false, 12000, p);
+  cmcStatusPruefen(j);
+  const rows=cmcZeilen(j && j.data);
+  if(rows.length<10) throw new Error('keine Verlaufsdaten');
+  // aktueller Tageswert (der Verlauf hat nur einen Wert je Tag um 0 Uhr UTC)
+  try{
+    const l=(await holeMitUmweg(mit(basis+'latest'), false, 12000)).daten;
+    cmcStatusPruefen(l);
+    const v=+(l && l.data && l.data.value), t=Date.parse(l && l.data && l.data.update_time);
+    if(isFinite(v) && isFinite(t)){
+      const letzte=rows[rows.length-1];
+      if(dstr(letzte.t)===dstr(t)) letzte.v=v, letzte.t=t; else if(t>letzte.t) rows.push({t, v});
+    }
+  }catch(e){ /* nur der Tageswert fehlt – Verlauf reicht */ }
+  return {rows, weg};
+}
+async function fngVonCmcWebseite(p){
+  const ende=Math.floor(Date.now()/1000), start=ende-370*86400;
+  const {daten:j, weg}=await holeMitUmweg(`https://api.coinmarketcap.com/data-api/v3/fear-greed/chart?start=${start}&end=${ende}`, false, 12000, p);
+  const rows=cmcZeilen(j && j.data && j.data.dataList);
+  if(rows.length<10) throw new Error('keine Verlaufsdaten');
+  return {rows, weg};
 }
 async function loadFng(){
   let rows=null, quelle='';
-  try{ rows=await fngVonCmc(); quelle='CoinMarketCap'; }
-  catch(e){ try{ rows=await fngVonAlternative(); quelle='alternative.me (Ersatz – CoinMarketCap nicht erreichbar)'; }catch(e2){} }
+  const protokoll=[];
+  const wege=[['CoinMarketCap (offizielle API, keyless)', fngVonCmcOffiziell], ['CoinMarketCap (Webseiten-Schnittstelle)', fngVonCmcWebseite]];
+  if(cmcKey()) wege.unshift(['CoinMarketCap (offizielle API, eigener Schlüssel)', fngVonCmcMitSchluessel]);
+  for(const [name, holen] of wege){
+    const p=[];
+    try{ const r=await holen(p); rows=r.rows; quelle=name+(r.weg==='direkt'?'':' über '+r.weg); break; }
+    catch(e){
+      let txt=p.join(' · ')||e.message;
+      if(holen===fngVonCmcMitSchluessel && /HTTP 40[13]|1001|1002|1005|1006/.test(txt+e.message)) txt+=' – Schlüssel ungültig oder abgelaufen?';
+      protokoll.push(name+' → '+txt);
+    }
+  }
   state.fngRows=rows; state.fngQuelle=quelle;   // für die Exit-Ampel
-  if(!rows){ $('fngErr').textContent='Angst-&-Gier-Daten nicht abrufbar (CoinMarketCap und alternative.me).'; reiskornZeichnen(null); return; }
+  cmcKeyStatusZeigen(rows ? quelle : '');
+  if(!rows){
+    $('cmcKeyBox').open=true;
+    $('fngErr').innerHTML='Angst-&-Gier-Daten von CoinMarketCap nicht abrufbar.'+(cmcKey()?'':' Tipp: eigenen kostenlosen API-Schlüssel unten eintragen.')+
+      `<details style="margin-top:4px;color:var(--muted)"><summary>Details (für Wolfgang)</summary>${protokoll.map(x=>x.replace(/[<>&]/g,'')).join('<br>')}</details>`;
+    reiskornZeichnen(null); return;
+  }
   const v=rows[rows.length-1].v;
   setIndicator('fng', v, String(Math.round(v)));
   makeChart('fngChart',{type:'line',
@@ -501,6 +575,36 @@ async function loadFng(){
   $('fngErr').innerHTML=`<span style="color:var(--muted)">Quelle: ${quelle} · Stand ${dstr(rows[rows.length-1].t)}</span>`;
   reiskornZeichnen(v, quelle);
 }
+
+/* ---------- CoinMarketCap-Schlüssel: Eingabe, Speichern, Löschen ---------- */
+function cmcKeyStatusZeigen(quelle){
+  const k=cmcKey(), el=$('cmcKeyStatus');
+  if(!k){ el.innerHTML='– <span style="color:var(--muted)">nicht eingetragen (optional)</span>'; return; }
+  const ende='…'+k.slice(-4);
+  if(quelle==null) el.innerHTML=`– gespeichert (${ende})`;
+  else if(/eigener Schlüssel/.test(quelle)) el.innerHTML=`– <span style="color:var(--green)">aktiv (${ende})</span>`;
+  else el.innerHTML=`– <span style="color:var(--orange)">gespeichert (${ende}), aber nicht nutzbar – siehe Details oben</span>`;
+}
+async function fngNeuLaden(){
+  $('fngErr').innerHTML='<span class="loading">Angst &amp; Gier wird neu geladen …</span>';
+  try{ await loadFng(); }finally{ exitTeil('fng'); }
+}
+$('cmcKeySpeichern').onclick=()=>{
+  const k=$('cmcKeyInput').value.trim();
+  if(!k){ alert('Bitte zuerst den API-Schlüssel einfügen.'); return; }
+  if(!/^[A-Za-z0-9-]{20,64}$/.test(k)){ alert('Das sieht nicht wie ein CoinMarketCap-Schlüssel aus (Buchstaben, Ziffern und Bindestriche, z. B. 1a2b3c4d-…). Bitte prüfen.'); return; }
+  store('cmc_key', k); $('cmcKeyInput').value=''; $('cmcKeyInput').type='password';
+  cmcKeyStatusZeigen(null); fngNeuLaden();
+};
+$('cmcKeyLoeschen').onclick=()=>{
+  if(!cmcKey()) return;
+  if(!confirm('Gespeicherten CoinMarketCap-Schlüssel aus diesem Browser löschen?')) return;
+  try{ localStorage.removeItem('marktampel_cmc_key'); }catch(e){}
+  cmcKeyStatusZeigen(null); fngNeuLaden();
+};
+$('cmcKeyZeigen').onclick=()=>{ const i=$('cmcKeyInput'); i.type = i.type==='password' ? 'text' : 'password'; };
+$('cmcKeyInput').addEventListener('keydown', e=>{ if(e.key==='Enter') $('cmcKeySpeichern').click(); });
+cmcKeyStatusZeigen(null);
 
 /* ---------- Reiskorn-Strategie 2.0 (Lud's Börsenchance): Anteil des Monatsbudgets je Angst-&-Gier-Stufe ---------- */
 const REISKORN = [
@@ -994,7 +1098,7 @@ document.addEventListener('change', e=>{ if(e.target.classList && e.target.class
 /* --- Angst & Gier --- */
 function exFng(){
   const rows=state.fngRows;
-  if(!rows || !rows.length){ $('ex_fng_info').textContent='Angst-&-Gier-Daten nicht abrufbar (CoinMarketCap und alternative.me).'; return; }
+  if(!rows || !rows.length){ $('ex_fng_info').textContent='Angst-&-Gier-Daten von CoinMarketCap nicht abrufbar (Details in der Entry-Ampel).'; return; }
   const v=rows[rows.length-1].v;
   exSetzen('fng', v, String(Math.round(v)));
   makeChart('ex_fng_chart',{type:'line',
